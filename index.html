@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Egerton University Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <div id="login-screen" class="screen-wrapper">
+        <div class="login-card">
+            <div class="uni-logo-box">
+                <img src="https://via.placeholder.com/150" alt="University Crest">
+            </div>
+            <form id="login-form">
+                <div class="form-row">
+                    <label>Reg. Number</label>
+                    <input type="text" id="reg-id" placeholder="Reg. Number" required>
+                </div>
+                <div class="form-row">
+                    <label>Password</label>
+                    <div class="pass-input">
+                        <input type="password" id="pass-id" placeholder="Password" required>
+                        <i class='bx bx-show'></i>
+                    </div>
+                </div>
+                <div class="remember-row">
+                    <input type="checkbox" id="rem"> <label for="rem">Remember me</label>
+                </div>
+                <button type="submit" class="login-btn">Log In</button>
+                <div class="forgot-link"><a href="#">Forgot your password?</a></div>
+            </form>
+            <div class="dsl-footer">2026 © Designed by DSL Systems</div>
+        </div>
+    </div>
+
+    <div id="portal-screen" class="screen-wrapper hidden">
+        <header class="header">
+            <button id="sidebar-toggle"><i class='bx bx-menu'></i></button>
+            <div class="header-right">
+                <img src="https://via.placeholder.com/50" class="user-circle">
+            </div>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar" id="sidebar">
+                <nav class="side-scroll">
+                    <p class="tag">DASHBOARD</p>
+                    <button class="nav-btn active" onclick="showPage('home')"><i class='bx bxs-user'></i> Personal Profile</button>
+                    
+                    <p class="tag">ACADEMICS</p>
+                    <button class="nav-btn"><i class='bx bxs-spreadsheet'></i> Registration <i class='bx bx-chevron-down' style="margin-left:auto"></i></button>
+                    <button class="nav-btn"><i class='bx bx-transfer-alt'></i> Academic Requisition</button>
+                    <button class="nav-btn"><i class='bx bxs-movie-play'></i> Course Evaluation</button>
+                    <button class="nav-btn"><i class='bx bxs-lock-open'></i> Clearance Request</button>
+                    <button class="nav-btn"><i class='bx bxs-registered'></i> Student Entry Survey</button>
+
+                    <p class="tag">FINANCIALS</p>
+                    <button class="nav-btn"><i class='bx bxs-bank'></i> Fee Structure</button>
+                    <button class="nav-btn"><i class='bx bxs-spreadsheet'></i> Household Statement</button>
+                    <button class="nav-btn"><i class='bx bxs-spreadsheet'></i> Accomodation Statement</button>
+                    <button class="nav-btn"><i class='bx bxs-folder-open'></i> Receipts</button>
+
+                    <p class="tag">ACCOMMODATION</p>
+                    <button class="nav-btn"><i class='bx bxs-bed'></i> Hostel Booking</button>
+
+                    <p class="tag">EXAMINATION</p>
+                    <button class="nav-btn"><i class='bx bxs-cloud-download'></i> Transcript</button>
+
+                    <p class="tag">CLUBS AND SOCIETIES</p>
+                    <button class="nav-btn"><i class='bx bxs-download'></i> My Clubs and Societies</button>
+                    <button class="nav-btn"><i class='bx bxs-cloud-upload'></i> Club Requisitions</button>
+
+                    <p class="tag">GUIDANCE & COUNSELLING</p>
+                    <button class="nav-btn"><i class='bx bxs-user-rectangle'></i> Book Session</button>
+                    <button class="nav-btn"><i class='bx bxs-file-blank'></i> Read Counsellor Articles</button>
+
+                    <p class="tag">SETTINGS</p>
+                    <button class="nav-btn"><i class='bx bxs-cog'></i> Change Password</button>
+                    <button id="logout-btn" class="nav-btn logout"><i class='bx bx-log-out'></i> Logout</button>
+                </nav>
+            </aside>
+
+            <main id="home-page" class="main-content">
+                <div class="page-title"><h2>Dashboard</h2></div>
+                
+                <section class="card">
+                    <div class="card-head">Basic information</div>
+                    <div class="card-body center">
+                        <div class="pfp-box"><img src="https://via.placeholder.com/150"></div>
+                        <div class="data-field"><label>Reg. No</label><p id="u-reg" class="val-gold"></p></div>
+                        <div class="data-field"><label>Name</label><p id="u-name" class="val-gold"></p></div>
+                        <div class="data-field"><label>ID No</label><p class="val-bold"></p></div>
+                        <div class="data-field"><label>Gender</label><p class="val-bold"></p></div>
+                        <div class="data-field"><label>Address</label><p class="val-bold"></p></div>
+                        <div class="data-field"><label>Email</label><p class="val-gold"></p></div>
+                        <div class="data-field"><label>Date Of Birth</label><p class="val-gold"></p></div>
+                        <div class="data-field"><label>Campus</label><p class="val-gold">100</p></div>
+                        <button class="btn-teal">Get Academic Calendar</button>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-head">Academic Information</div>
+                    <div class="card-body">
+                        <div class="data-field"><label>Current Programme</label><p class="val-gold"></p></div>
+                        <div class="data-field"><label>Attempted Units</label><p class="val-gold"></p></div>
+                        <div class="data-field"><label>Registered Units</label><p class="val-gold"></p></div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-head">Fee Payment</div>
+                    <div class="card-body">
+                        <div class="data-field"><label>Fee Balance</label><p class="val-gold"></p></div>
+                        <div class="data-field"><label>Household Amount</label><p class="val-gold"></p></div>
+                        <button id="pay-btn" class="btn-teal">Make Payment</button>
+                        <p class="already">Already Paid?</p>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-head">Important Documents</div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>#</th><th>File Name</th><th>Remarks</th><th>Action</th></tr></thead>
+                            <tbody><tr><td colspan="4" class="empty">No Internal Memos found</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-head">Quick Links</div>
+                    <div class="card-body">
+                        <ul class="q-links">
+                            <li><a href="#"><i class='bx bx-link-external'></i> Go to E-Learning</a></li>
+                            <li><a href="#"><i class='bx bx-link-external'></i> University Website</a></li>
+                        </ul>
+                    </div>
+                </section>
+                <footer class="portal-footer">2026 © Designed by <span class="blue">DSL Systems</span></footer>
+            </main>
+
+            <main id="payment-page" class="main-content hidden">
+                <div class="page-title">
+                    <button class="back-btn" onclick="showPage('home')"><i class='bx bx-arrow-back'></i></button>
+                    <h2>Payment Gateway</h2>
+                </div>
+                <div class="gateway-list">
+                    <div class="gate-row">Accommodation Booking <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Academic Requisition <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Course Registration <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Field Work/Attachment <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Graduation Application <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Hostel Caution Money <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Household Payment <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Identity Card <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Late Registration <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Medical Examination <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Off-Campus Accommodation <i class='bx bx-chevron-right'></i></div>
+                    <div class="gate-row">Resit/Special Examination <i class='bx bx-chevron-right'></i></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

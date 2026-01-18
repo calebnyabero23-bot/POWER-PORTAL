@@ -1,0 +1,72 @@
+:root {
+    --gold: #B59A5B;
+    --green: #00A651;
+    --teal: #1BBC9B;
+    --gold-text: #8a7310;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: #f0f3f5; }
+.hidden { display: none !important; }
+
+/* LOGIN SCREEN - FULL REPLICA */
+#login-screen {
+    height: 100vh;
+    background: linear-gradient(180deg, var(--gold) 0%, #173b24 100%);
+    display: flex; justify-content: center; align-items: center; padding: 15px;
+}
+.login-card { background: #fff; width: 100%; max-width: 400px; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.uni-logo-box { padding: 35px; text-align: center; }
+#login-form { padding: 0 30px 30px; }
+.form-row { margin-bottom: 25px; }
+.form-row label { display: block; font-weight: 800; font-size: 18px; margin-bottom: 8px; }
+.form-row input { width: 100%; padding: 15px; border: 1px solid #ccc; font-size: 18px; border-radius: 4px; }
+.login-btn { width: 100%; padding: 18px; background: #3498db; color: #fff; border: none; font-size: 20px; font-weight: bold; border-radius: 4px; cursor: pointer; }
+.dsl-footer { background: #EE1D23; color: white; text-align: center; padding: 12px; font-size: 14px; }
+
+/* HEADER & SIDEBAR */
+.header { background: var(--gold); height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; position: sticky; top: 0; z-index: 1001; }
+#sidebar-toggle { background: none; border: none; color: #fff; font-size: 40px; cursor: pointer; }
+.user-circle { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #fff; }
+
+.sidebar { position: fixed; top: 70px; left: -100%; width: 290px; height: calc(100vh - 70px); background: var(--green); transition: 0.3s; z-index: 1000; overflow-y: auto; }
+.sidebar.active { left: 0; }
+.tag { font-size: 13px; color: #a5f3c5; font-weight: bold; padding: 25px 20px 8px; }
+.nav-btn { width: 100%; background: none; border: none; color: #fff; text-align: left; padding: 15px 20px; display: flex; align-items: center; gap: 15px; font-size: 17px; cursor: pointer; }
+.nav-btn.active, .nav-btn:hover { background: rgba(0,0,0,0.2); }
+.logout { border-top: 1px solid rgba(255,255,255,0.1); color: #ffcccc; margin-top: 10px; }
+
+/* CONTENT CARDS (LARGE SCALE) */
+.main-content { padding: 15px; width: 100%; }
+.page-title { background: #fff; padding: 20px; border-bottom: 1px solid #ddd; margin: -15px -15px 15px -15px; display: flex; align-items: center; gap: 15px; }
+.page-title h2 { font-size: 24px; color: #333; }
+.back-btn { background: none; border: none; font-size: 30px; cursor: pointer; color: var(--gold); }
+
+.card { background: #fff; margin-bottom: 25px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 100%; overflow: hidden; }
+.card-head { background: var(--gold); color: #fff; padding: 15px; font-weight: bold; font-size: 20px; }
+.card-body { padding: 25px 15px; }
+.center { text-align: center; }
+
+.pfp-box { width: 140px; height: 140px; border-radius: 50%; border: 5px solid #3498db; margin: 0 auto 25px; overflow: hidden; }
+.data-field { margin-bottom: 20px; border-bottom: 1px dotted #ccc; padding-bottom: 8px; text-align: left; }
+.data-field label { display: block; font-weight: 800; font-size: 18px; margin-bottom: 5px; }
+.val-gold { color: var(--gold-text); font-weight: 700; font-size: 18px; }
+.val-bold { font-weight: 700; font-size: 18px; }
+.btn-teal { width: 100%; padding: 18px; background: var(--teal); color: #fff; border: none; font-size: 18px; font-weight: bold; border-radius: 4px; cursor: pointer; }
+
+/* GATEWAY LIST */
+.gateway-list { background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.gate-row { padding: 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: bold; color: #444; }
+
+/* TABLE & FOOTER */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 400px; }
+th { background: #000; color: #fff; padding: 15px; text-align: left; }
+.empty { text-align: center; padding: 50px; color: red; font-weight: bold; }
+.portal-footer { text-align: center; padding: 40px; color: #999; }
+.blue { color: #3498db; }
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .sidebar { width: 85%; }
+}
